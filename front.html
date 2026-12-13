@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Menorah Resort</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+            overflow-x: hidden;
+            font-size: 18px;
+        }
+
+        html {
+            scroll-padding-top: 200px;
+        }
+
+        .resort-title {
+            background-color: #000000;
+            color: #fff;
+            text-align: center;
+            padding: 20px;
+            font-family: Georgia;
+            font-size: 3.0rem;
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+        }
+
+        .login-link {
+            position: absolute;
+            right: 50px;
+            top: 20px;
+            padding: 5px 10px;
+            border-radius: 5px;
+            border: 1px solid #ffffff;
+            font-size: 1rem;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .login-link:hover {
+            background-color: #ffffffff;
+            color: #080808;
+        }
+
+        .navbar {
+            width: 100%;
+            padding: 10px;
+            background-color: rgba(0, 0, 0, 0.7);
+            position: fixed;
+            top: 100px;
+            z-index: 999;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .navbar ul {
+            list-style-type: none;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            width: 100%;
+        }
+
+        .navbar ul li {
+            margin: 0 15px;
+        }
+
+        .navbar a {
+            color: #ffffff;
+            text-decoration: none;
+            font-family: serif;
+            padding: 14px 20px;
+            display: inline-block;
+            font-weight: bold;
+            font-size: 20px;
+        }
+
+        .navbar a:hover {
+            background-color: #008000;
+        }
+
+        .hero-section {
+            position: relative;
+            height: 100vh;
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            margin-top: 100px;
+            background-color: #f0f0f0; /* Changed background color */
+        }
+
+        #hero-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            position: absolute;
+            top: 0;
+            left: 0;
+        }
+
+        .middle-section {
+            background-color: #ffffff;
+            padding: 20px;
+            margin-top: 100px;
+        }
+
+        #aboutus-section {
+            padding: 20px 30px;
+            text-align: center;
+        }
+
+        .aboutus-content {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            max-width: 100%;
+            margin: 0 auto;
+        }
+
+        .aboutus-img {
+            width: 300px;
+            height: auto;
+            margin-right: 20px;
+            border-radius: 20px;
+            flex-shrink: 0;
+        }
+
+        #aboutus-section p {
+            font-size: 1.4rem;
+            color: #000;
+            line-height: 1.8;
+            text-align: justify;
+            flex-grow: 1;
+            margin: 0;
+            font-family: geneva;
+        }
+
+        section {
+            padding: 40px 20px;
+            text-align: center;
+            position: relative;
+            padding-top: 100px;
+            margin-top: -60px;
+            font-family: geneva;
+        }
+
+        section h2 {
+            margin-bottom: 10px;
+            font-size: 3rem;
+            color: #21421e;
+            font-family: Lucida Bright;
+        }
+section h3 {
+            margin-bottom: 10px;
+            font-size: 2.2rem;
+            color: #21421e;
+            font-family: Lucida Bright;
+        }
+
+        section p {
+            font-size: 1.4rem;
+            color: #000;
+            line-height: 1.8;
+            font-family: Cambria;
+        }
+
+        .facilities-list {
+            list-style-type: none;
+            padding: 0;
+            text-align: center;
+            font-size: 1.4rem;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        .facilities-list li {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 15px;
+        }
+
+        .facilities-list li i {
+            margin-right: 10px;
+            color: #21421e;
+        }
+
+        .policies-table {
+            width: 100%;
+            margin-top: 20px;
+            border-collapse: collapse;
+            font-size: 1.4rem;
+        }
+
+        .policies-table th, .policies-table td {
+            padding: 10px;
+            border: 1px solid #ddd;
+            text-align: center;
+            font-size: 1.4rem;
+        }
+
+        .policies-table th {
+            background-color: #f2f2f2;
+        }
+        .gallery-img {
+            width: 200px;
+            height: auto;
+            margin-right: 20px;
+            margin-left: 20px;
+            border-radius: 20px;
+            flex-shrink: 0;
+        }
+
+
+        .book-now-button {
+            background-color: #006400;
+            color: #ffffff;
+            padding: 15px 25px;
+            font-size: 1.2rem;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            position: fixed;
+            left: 50%;
+            bottom: 20px;
+            transform: translateX(-50%);
+        }
+
+        .book-now-button:hover {
+            background-color: #13ca0d;
+            color: #333;
+        }
+
+        .contact-details {
+            font-size: 1.4rem;
+            text-align: center;
+            padding-left: 20px;
+        }
+
+        .contact-details p {
+            margin: 10px 0;
+            font-size: 1.4rem;
+        }
+
+        .contact-details i {
+            margin-right: 10px;
+            color: #21421e;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="resort-title">
+        MENORAH RESORT
+        <a href="login.php" class="login-link">
+            <i class="fas fa-user"></i>
+        </a>
+    </div>
+
+    <div class="navbar">
+        <ul>
+            <li><a href="#hero-section">Home</a></li>
+            <li><a href="#aboutus-section">About Us</a></li>
+            <li><a href="#facilities-section">Facilities</a></li>
+            <li><a href="#policies-section">Policies</a></li>
+            <li><a href="#surroundings-section">Surroundings</a></li>
+            <li><a href="#gallery-section">Gallery</a></li>
+            <li><a href="#contact-us-section">Contact Us</a></li>
+        </ul>
+    </div>
+
+    <header class="hero-section" id="hero-section">
+        <img id="hero-image" src="room1.jpg" alt="Hero Image" />
+    </header>
+<div class="middle-section">
+        <section id="aboutus-section">
+            <h2>About Us</h2>
+            <div class="aboutus-content">
+                <img src="men.jpg" alt="About Us Image" class="aboutus-img">
+                <p>Nestled in the bountiful green location of Ramakkalmedu, Menorah Resort offers you a peaceful retreat from your everyday busy life. Our resort combines modern comfort along with the serenity of the surrounding landscapes, creating a perfect escape for those who seek relaxation. Menorah Resort began operating in 2018 and is now renowned as one of the most beautiful resorts in the area.<br>
+                Just 90 metres from the famous 'Kuravan and Kurathi' statue and 200 metres from 'Aamappara' view point. Resort check-in time is after 4:00pm, and check-out time is before 10:00am. Stylish rooms at Menorah each have a flat TV screen and private toilets. The rooms here also provide balconies, which are a key attraction, offering stunning mountain views. Guests here can enjoy trekking to nearby top attractions. Couples can enjoy a candlelight dinner while admiring the hilltop scenery.</p>
+            </div>
+        </section>
+
+
+<section id="facilities-section">
+            <h2>Facilities</h2>
+            <ul class="facilities-list">
+                <li><i class="fas fa-coffee"></i>Breakfast</li>
+                <li><i class="fas fa-hiking"></i>Trekking</li>
+                <li><i class="fas fa-wifi"></i>Free Wi-Fi</li>
+                <li><i class="fas fa-car"></i>Free Parking</li>
+                <li><i class="fas fa-bath"></i>Private Bathrooms</li>
+                <li><i class="fas fa-door-open"></i>Balcony Rooms</li>
+                <li><i class="fas fa-smoking-ban"></i>Non-Smoking Rooms</li>
+                <li><i class="fas fa-users"></i>Family Rooms</li>
+                <li><i class="fas fa-mountain"></i>Mountain View</li>
+            </ul>
+        </section>
+
+        <section id="policies-section">
+            <h2>Policies</h2>
+            <table class="policies-table">
+                <tr>
+                    <th>Policy</th>
+                    <th>Details</th>
+                </tr>
+                <tr>
+                    <td>Check-in Time and Check-out</td>
+                    <td>Check-in after 4:00 PM<br>Check-out before 11:00 AM<br>Original ID proof needed for check-in</td>
+                </tr>
+                <tr>
+                    <td>Cancellation Policy</td>
+                    <td>Free cancellation before 24 hours of the check-in date.</td>
+                </tr>
+                <tr>
+                    <td>Pets</td>
+                    <td>Pets are not allowed.</td>
+                </tr>
+                <tr>
+                    <td>Smoking</td>
+                    <td>Smoking is prohibited in all rooms and indoor areas.</td>
+                </tr>
+            </table>
+        </section>
+<section id="surroundings-section">
+            <h2>Surroundings</h2>
+            <div style="display: flex; flex-wrap: wrap; margin-top: 20px;">
+                <div class="map-container" style="flex: 1; border-radius: 15px; overflow: hidden; box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);">
+                    <iframe
+                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d387143.251711417!2d76.505244815164!3d9.85394366712906!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3b0803cfac65e9db%3A0x7f832622fbb51e64!2sMenorah%20Resort!5e0!3m2!1sen!2sin!4v1609419052725!5m2!1sen!2sin"
+                        width="600"
+                        height="450"
+                        style="border:0;"
+                        allowfullscreen=""
+                        loading="lazy"></iframe>
+                </div>
+                <div style="flex: 1; padding-left: 20px; padding-top: 20px;">
+                    <h3>Nearby Locations</h3>
+                    <ul style="list-style-type: none; padding: 0;">
+                        <li style="margin-bottom: 10px;">
+                            <span style="font-weight: bold; font-size: 1.2em;">Ramakkalmedu</span> - Enjoy the panoramic views from this hill station.
+                        </li>
+                        <li style="margin-bottom: 10px;">
+                            <span style="font-weight: bold;">Amappara</span> - Discover the tranquility and beauty.
+                        </li>
+                        <li style="margin-bottom: 10px;">
+                            <span style="font-weight: bold; font-size: 1.2em;">Chathurangappara</span> - An ideal spot for nature enthusiasts.
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+        
+        <section id="gallery-section">
+            <h2>Gallery</h2>
+            <h3><u>Experience Menorah Resort Through Our Gallery</u></h3>
+            <p>Immerse yourself in the tranquil beauty and serene elegance of Menorah Resort. Our gallery showcases a collection of stunning images, capturing the essence of our lush green surroundings, luxurious accommodations, and exquisite amenities. Whether it's the breathtaking views of Ramakkalmedu or the inviting atmosphere of our rooms, let these glimpses transport you to the unique charm that awaits. 🌿✨</p>
+            <img src="men.jpg" alt="About Us Image" class="gallery-img">
+            <img src="m.jpg" alt="About Us Image" class="gallery-img">
+            <img src="meno.jpg" alt="About Us Image" class="gallery-img">
+            <img src="room.jpg" alt="About Us Image" class="gallery-img">
+        </section>
+
+        <section id="contact-us-section">
+            <h2>Contact Us</h2>
+            <div class="contact-details">
+                <p><i class="fas fa-phone"></i>Phone: +91 9526857899</p>
+                <p><i class="fas fa-envelope"></i>Email: menorahresort@example.com</p>
+                <p><i class="fab fa-instagram"></i>Instagram: @menorahresort</p>
+                <p><i class="fab fa-whatsapp"></i>WhatsApp: +91 9526857899</p>
+            </div>
+        </section>
+    </div>
+
+    <a href="register.php">
+        <button class="book-now-button" id="bookNowBtn">Book Now</button>
+    </a>
+
+    <script>
+        const images = [
+            'room.jpg',
+            'room1.jpg',
+            'room7.jpg',
+            'room4.jpg',
+            'room5.jpg',
+            'room6.jpg',
+            'room7.jpg'
+        ];
+
+        let currentIndex = 0;
+        const heroImage = document.getElementById('hero-image');
+
+
+function changeImage() {
+            currentIndex = (currentIndex + 1) % images.length;
+            heroImage.src = images[currentIndex]; // Change image directly
+        }
+
+        // Change image every 5 seconds
+        setInterval(changeImage, 2500);
+        
+        // Set the initial image
+        heroImage.src = images[currentIndex];
+    </script>
+</body>
+</html>

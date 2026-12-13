@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - Menorah Resort</title>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Georgia, 'Times New Roman', serif;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            height: 100vh;
+        }
+
+        nav.sidebar {
+            width: 250px;
+            background-color: #ffffff;
+            color: #208305;
+            display: flex;
+            flex-direction: column;
+            padding: 10px;
+            box-shadow: 2px 0 5px rgba(0, 0, 0, 0.1);
+        }
+
+        nav.sidebar h2 {
+            text-align: center;
+            margin-bottom: 20px;
+            font-size: 28px;
+        }
+
+        nav.sidebar a {
+            padding: 10px;
+            font-family: Geneva, sans-serif;
+            color: #157e0f;
+            margin-bottom: 10px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-size: 20px;
+            text-align: center;
+        }
+
+        nav.sidebar a:hover {
+            background-color: #cccccc;
+        }
+
+        .content {
+            flex-grow: 1;
+            padding: 20px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+        }
+
+        table, th, td {
+            border: 1px solid #ddd;
+        }
+
+        th, td {
+            padding: 10px;
+            text-align: left;
+        }
+
+        th {
+            background-color: #57b451;
+        }
+
+        nav.sidebar form {
+            margin-top: auto;
+            display: flex;
+            justify-content: center;
+        }
+
+        nav.sidebar button {
+            background-color: #165212;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        nav.sidebar button:hover {
+            background-color: #049e19;
+        }
+
+        #content-area {
+            flex-grow: 1;
+            height: 100%;
+            overflow-y: auto;
+        }
+
+        iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+    </style>
+    <script>
+        function loadIframe(src) {
+            const contentArea = document.getElementById('content-area');
+            const iframe = document.createElement('iframe');
+            iframe.src = src;
+            iframe.style.width = '100%';
+            iframe.style.height = '100%';
+            iframe.style.border = 'none';
+            contentArea.innerHTML = ''; // Clear previous content
+            contentArea.appendChild(iframe);
+        }
+
+        function showBookingSection() {
+            const contentArea = document.getElementById('content-area');
+            contentArea.innerHTML = ''; // Clear previous content
+
+            // Load get_booking_by_date.php
+            const iframe1 = document.createElement('iframe');
+            iframe1.src = 'get_bookings_by_date.php';
+            iframe1.style.width = '100%';
+            iframe1.style.height = '50%'; // Top half of content area
+            iframe1.style.border = 'none';
+
+            // Load get_todays_bookings.php
+            const iframe2 = document.createElement('iframe');
+            iframe2.src = 'get_todays_bookings.php';
+            iframe2.style.width = '100%';
+            iframe2.style.height = '50%'; // Bottom half of content area
+            iframe2.style.border = 'none';
+
+            contentArea.appendChild(iframe1);
+            contentArea.appendChild(iframe2);
+        }
+
+        // Load the admin_approve_booking.php page by default
+        window.onload = function() {
+            loadIframe('admin_approve_booking.php'); // Default admin approve page
+        }
+    </script>
+</head>
+<body>
+    <!-- Sidebar -->
+    <nav class="sidebar">
+        <h2>Admin</h2>
+        <a href="#" onclick="loadIframe('admin_approve_booking.php');"> Approve Booking</a>
+        <a href="#" onclick="showBookingSection();">Booking</a>
+        <a href="#" onclick="loadIframe('view_employee.php');">Employee</a>
+        <a href="#" onclick="loadIframe('attendance.php');">Attendance</a>
+        <a href="#" onclick="loadIframe('get_customers.php');">Customers</a>
+        <a href="#" onclick="loadIframe('view_room.php');">Rooms</a>
+        <form action="front.html" method="post">
+            <button type="submit">LOG OUT</button>
+        </form>
+    </nav>
+
+    <!-- Content area -->
+    <div class="content" id="content-area">
+        <!-- Default content will be dynamically loaded -->
+    </div>
+</body>
+</html>

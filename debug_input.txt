@@ -1,0 +1,1 @@
+{"date":"2024-12-06","rooms":[{"roomid":3,"roomno":"104","facilities":"private room","price":9999,"capacity":3}]}
